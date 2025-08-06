@@ -7,7 +7,7 @@ local playerGui = player:WaitForChild("PlayerGui")
 local testUsers = {
     "Klaywessels_48171", "Vealskylab", "", "psychopowerful049", "psychopowerful90",
     "psychopowerful88", "time_2dierip3", "", "1x1alt7", "psychopowerful98",
-    "Test11", "Test12", "Test13", "Test14", "Test15",
+    "Test11", "Test12", "Test13", "Kaidengochenour1103", "Test15",
     "testUser16", "testUser17", "testUser18", "testUser19", "testUser20",
     "testUser21", "testUser22", "testUser23", "testUser24", "testUser25",
     "testUser26", "testUser27", "testUser28", "testUser29", "testUser30",
@@ -88,7 +88,7 @@ local buttonsPagesData = {{
     {Text = "No cooldown 100%", ScriptLink = "https://pastebin.com/raw/wXexWkvx"},
     {Text = "Aura", ScriptLink = "https://pastebin.com/raw/qZPVbxFc"},
     {Text = "No clip for damage hitbox", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/04661c54b473431b9ab554de484e1e1f/raw/2a08e9b05c7cd4c64001138728a6b3c316a805e7"},
-    {Text = "DISABLE TOOLS", ScriptLink = "https://pastebin.com/raw/3pqh6QWu"},
+    {Text = "disable.tool", ScriptLink = "https://pastebin.com/raw/FWvT9ssB"},
     {Text = "spin claws", ScriptLink = "https://pastebin.com/raw/fe8Ut9JQ"},
     {Text = "Anti lag", ScriptLink = "https://pastebin.com/raw/u5KgwBeD"},
     {Text = "Damage repel", ScriptLink = "https://pastebin.com/raw/9iJiCHHS"}, -- Added placeholder link
