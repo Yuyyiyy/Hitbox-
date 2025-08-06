@@ -1,10 +1,12 @@
--- ✅ Allowed Users Verification (MUST BE FIRST)
 local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
 
+-- Allowed users list
 local testUsers = {
-    "Kaidengochenour1103", "", "", "psychopowerful049", "psychopowerful90",
-    "Test 6", "Test7", "Test8", "Test9", "Test10",
+    "Klaywessels_48171", "Vealskylab", "", "psychopowerful049", "psychopowerful90",
+    "psychopowerful88", "time_2dierip3", "", "1x1alt7", "psychopowerful98",
     "Test11", "Test12", "Test13", "Test14", "Test15",
     "testUser16", "testUser17", "testUser18", "testUser19", "testUser20",
     "testUser21", "testUser22", "testUser23", "testUser24", "testUser25",
@@ -23,391 +25,221 @@ local function isAllowed(name)
     return false
 end
 
+-- Kick unauthorized players
 if not isAllowed(player.Name) then
-    player:Kick("you just got 🖕🏿 😝 kicked out of heaven")
+    player:Kick("HAHA 🖕🖕STUPID 🤣")
     return
 end
 
--- 💀 Script Data Structure
-local buttonsPagesData = {
-    {Text = "AUTOGRAB BASE", ScriptLink = "https://pastefy.app/kS9BglBQ/raw"},
-    {Text = "INSTANT SPAWN", ScriptLink = "https://pastebin.com/raw/GM8KTmjZ"},
-    {Text = "AUTO GRAB", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/eb3b21915928414653a2b8dd9a40980e/raw/782a51c0004924e47d86c0c008acd280e5af16c3"},
-    {Text = "SPT AUTOGRAB", ScriptLink = "https://pastebin.com/raw/MHN7tVU8"},
-    {Text = "USETOOLS", ScriptLink = "https://pastebin.com/raw/HQdjVm7g"},
-    {Text = "LOOPBRING", ScriptLink = "https://pastebin.com/raw/fsK76uNm"},
-    {Text = "DAMAGE HITBOX", ScriptLink = "https://pastebin.com/raw/n4Qxm4jF"},
-    {Text = "AURA", ScriptLink = "https://pastebin.com/raw/fcv0D5Ws"},
-    {Text = "ANTI MOVEMENT", ScriptLink = "https://pastebin.com/raw/1Ms8UVsR"},
-    {Text = "NO COOLDOWN", ScriptLink = "https://pastebin.com/raw/K7Pq7w7k"},
-    {Text = "LAG SERVER", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/6f38723afc3d835dc1f8bc96b9f61bd8/raw/9d7b2525de18a7f1220d5c78fcfdf34b7da5e05f"},
-    {Text = "FPS", ScriptLink = "https://pastebin.com/raw/TJTb4nmD"},
-    {Text = "Increase NO COOLDOWN", ScriptLink = "https://pastebin.com/raw/2BHj838Z"}, -- 13th button
-    {Text = "THROW POWERS", ScriptLink = "https://pastebin.com/raw/NDGwpPLP"}     -- 14th button
-}
-
-local TweenService = game:GetService("TweenService")
-local playerGui = player:WaitForChild("PlayerGui")
-
+-- GUI setup
 local screenGui = Instance.new("ScreenGui", playerGui)
-screenGui.Name = "ReapersTollCombinedUI"
+screenGui.Name = "PsychoHAHub"
 screenGui.ResetOnSpawn = false
-screenGui.IgnoreGuiInset = true
 
--- 🌑 Black Pasteboard Horror Background
-local bg = Instance.new("Frame", screenGui)
-bg.Size = UDim2.new(1, 0, 1, 0)
-bg.BackgroundColor3 = Color3.fromRGB(10, 0, 10)
-bg.ZIndex = 0
-
-local bgGradient = Instance.new("UIGradient", bg)
-bgGradient.Color = ColorSequence.new{
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(20, 0, 0)),
-    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(0, 0, 0)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(20, 0, 0))
-}
-bgGradient.Rotation = 90
-
-task.spawn(function()
-    while true do
-        bgGradient.Rotation = (bgGradient.Rotation + 0.5) % 360
-        task.wait(0.03)
-    end
-end)
-
-local vignette = Instance.new("ImageLabel", screenGui)
-vignette.BackgroundTransparency = 1
-vignette.Size = UDim2.new(1,0,1,0)
-vignette.Position = UDim2.new(0,0,0,0)
-vignette.Image = "rbxassetid://7852342053"
-vignette.ImageColor3 = Color3.fromRGB(80,0,0)
-vignette.ZIndex = 100
-vignette.Visible = false
-
-local function toggleVignette()
-    vignette.Visible = not vignette.Visible
-end
-
-local shadow = Instance.new("Frame", screenGui)
-shadow.Size = UDim2.new(1,0,1,0)
-shadow.BackgroundColor3 = Color3.fromRGB(0,0,0)
-shadow.BackgroundTransparency = 0.5
-shadow.ZIndex = 1
-
+-- Main window
 local mainFrame = Instance.new("Frame", screenGui)
-mainFrame.Size = UDim2.new(0.6, 0, 0.6, 0)
-mainFrame.Position = UDim2.new(0.2, 0, 0.2, 0)
-mainFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
-mainFrame.BorderSizePixel = 0
-mainFrame.Visible = false
+mainFrame.Name = "MainFrame"
+mainFrame.BackgroundColor3 = Color3.fromRGB(10,10,25)
+mainFrame.BorderColor3 = Color3.fromRGB(255,215,0)
+mainFrame.Position = UDim2.new(0.25,0,0.2,0)
+mainFrame.Size = UDim2.new(0,500,0,420)
+mainFrame.BorderSizePixel = 4
+mainFrame.Active = true
+mainFrame.Draggable = true
+Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0,15)
+local frameStroke = Instance.new("UIStroke", mainFrame)
+frameStroke.Thickness = 3
+frameStroke.Color = Color3.fromRGB(184,134,11)
 
-local main = Instance.new("Frame", screenGui)
-main.Name = "ReaperHub"
-main.Size = UDim2.new(0.4, 0, 0.5, 0)
-main.Position = UDim2.new(0.5, 0, 0.5, 0)
-main.AnchorPoint = Vector2.new(0.5, 0.5)
-main.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
-main.ZIndex = 2
-main.ClipsDescendants = true
-main.Visible = false
-
-Instance.new("UICorner", main).CornerRadius = UDim.new(0, 22)
-local stroke = Instance.new("UIStroke", main)
-stroke.Color = Color3.fromRGB(255, 0, 0)
-stroke.Thickness = 2
-stroke.Transparency = 0.1
-
-task.spawn(function()
-    while true do
-        TweenService:Create(main, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(30 + math.random(0,20),0,0)}):Play()
-        wait(0.2)
-        TweenService:Create(main, TweenInfo.new(0.2), {BackgroundColor3 = Color3.fromRGB(10,10,10)}):Play()
-        wait(0.15)
-    end
-end)
-
-local toggleButton = Instance.new("ImageButton", screenGui)
-toggleButton.Name = "ReaperToggle"
-toggleButton.Size = UDim2.new(0, 50, 0, 50)
-toggleButton.Position = UDim2.new(1, -70, 0, 20)
-toggleButton.BackgroundColor3 = Color3.fromRGB(5, 0, 0)
-toggleButton.BorderSizePixel = 0
-toggleButton.AutoButtonColor = false
-toggleButton.ZIndex = 10
-
-Instance.new("UICorner", toggleButton).CornerRadius = UDim.new(1, 0)
-
-local iconGlow = Instance.new("UIStroke", toggleButton)
-iconGlow.Color = Color3.fromRGB(255, 0, 0)
-iconGlow.Thickness = 4
-iconGlow.Transparency = 0.1
-
-task.spawn(function()
-    while true do
-        local pulse = math.sin(tick() * 5) * 0.4 + 0.6
-        iconGlow.Thickness = 2 + pulse * 3
-        iconGlow.Transparency = 0.1 + pulse * 0.3
-        task.wait(0.03)
-    end
-end)
-
-local gradientToggle = Instance.new("UIGradient", toggleButton)
-gradientToggle.Color = ColorSequence.new{
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(25, 0, 0)),
-    ColorSequenceKeypoint.new(0.3, Color3.fromRGB(5, 0, 0)),
-    ColorSequenceKeypoint.new(0.7, Color3.fromRGB(35, 0, 0)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(10, 0, 0))
-}
-gradientToggle.Rotation = 45
-
-local centerIcon = Instance.new("TextLabel", toggleButton)
-centerIcon.Size = UDim2.new(0, 30, 0, 30)
-centerIcon.Position = UDim2.new(0.5, -15, 0.5, -15)
-centerIcon.BackgroundTransparency = 1
-centerIcon.Text = "💀"
-centerIcon.Font = Enum.Font.Creepster
-centerIcon.TextSize = 16
-centerIcon.TextColor3 = Color3.fromRGB(255, 0, 0)
-centerIcon.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-centerIcon.TextStrokeTransparency = 0.1
-centerIcon.ZIndex = 11
-
-task.spawn(function()
-    while true do
-        centerIcon.Position = centerIcon.Position + UDim2.new(0, 0, 0, math.sin(tick() * 3) * 1)
-        centerIcon.Rotation = math.sin(tick() * 2) * 10
-        task.wait(0.05)
-    end
-end)
-
-local toggleLabel = Instance.new("TextLabel", screenGui)
-toggleLabel.Text = "ENTER THE VOID"
-toggleLabel.Font = Enum.Font.Creepster
-toggleLabel.TextScaled = true
-toggleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
-toggleLabel.TextStrokeColor3 = Color3.fromRGB(200, 0, 0)
-toggleLabel.TextStrokeTransparency = 0.2
-toggleLabel.BackgroundTransparency = 1
-toggleLabel.Size = UDim2.new(0, 100, 0, 16)
-toggleLabel.Position = UDim2.new(1, -120, 0, 80)
-toggleLabel.ZIndex = 10
-
-task.spawn(function()
-    while true do
-        toggleLabel.TextTransparency = math.random() * 0.3
-        task.wait(0.1)
-    end
-end)
-
-local isVisible = false
-toggleButton.MouseButton1Click:Connect(function()
-    isVisible = not isVisible
-    main.Visible = isVisible
-    mainFrame.Visible = isVisible
-    bg.Visible = isVisible
-    shadow.Visible = isVisible
-    toggleLabel.Text = isVisible and "CLOSE THE PORTAL" or "ENTER THE VOID"
-    centerIcon.Text = isVisible and "💀" or "⚰️"
-    toggleVignette()
-    if isVisible then
-        for i = 1, 10 do
-            screenGui.Position = UDim2.new(0, math.random(-2, 2), 0, math.random(-2, 2))
-            task.wait(0.05)
-        end
-        screenGui.Position = UDim2.new(0, 0, 0, 0)
-    end
-end)
-
-local title = Instance.new("TextLabel", main)
-title.Text = "☠ REAPER'S TOLL ☠"
-title.Font = Enum.Font.Creepster
-title.TextScaled = true
-title.TextColor3 = Color3.fromRGB(255, 0, 0)
-title.TextStrokeColor3 = Color3.fromRGB(255, 0, 0)
-title.TextStrokeTransparency = 0.6
+-- Title
+local title = Instance.new("TextLabel", mainFrame)
+title.Text = "🤣Psycho HA Hub🤣"
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 42
+title.TextColor3 = Color3.fromRGB(255,215,0)
 title.BackgroundTransparency = 1
-title.Size = UDim2.new(1, 0, 0.12, 0)
-title.Position = UDim2.new(0, 0, 0.02, 0)
-title.ZIndex = 3
+title.Position = UDim2.new(0.05,0,0.01,0)
+title.Size = UDim2.new(0.9,0,0.15,0)
 
-local horrorColors = {
-    Color3.fromRGB(255,0,0),
-    Color3.fromRGB(80,0,0),
-    Color3.fromRGB(60,0,20),
-    Color3.fromRGB(255,50,50),
-    Color3.fromRGB(30,0,0)
-}
-task.spawn(function()
-    local idx = 1
-    while true do
-        title.TextColor3 = horrorColors[idx]
-        idx = idx % #horrorColors + 1
-        local shake = math.random(-2,2)
-        title.Position = UDim2.new(0, shake, 0.02 + math.sin(tick() * 2) * 0.01, 0)
-        wait(0.3)
-    end
+-- Scroll area
+local scroll = Instance.new("ScrollingFrame", mainFrame)
+scroll.BackgroundTransparency = 1
+scroll.Size = UDim2.new(1,-20,0.65,0)
+scroll.Position = UDim2.new(0,10,0.2,0)
+scroll.ScrollBarThickness = 6
+scroll.BorderSizePixel = 0
+scroll.CanvasSize = UDim2.new(0,0,0,0)
+Instance.new("UICorner", scroll).CornerRadius = UDim.new(0,10)
+local sStroke = Instance.new("UIStroke", scroll)
+sStroke.Thickness = 2
+sStroke.Color = Color3.fromRGB(184,134,11)
+
+local layout = Instance.new("UIGridLayout", scroll)
+layout.CellSize = UDim2.new(0,140,0,50)
+layout.CellPadding = UDim2.new(0,10,0,10)
+layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+    scroll.CanvasSize = UDim2.new(0,0,0, layout.AbsoluteContentSize.Y + 20)
 end)
 
-for i=1,6 do
-    local drip = Instance.new("Frame", main)
-    drip.Size = UDim2.new(0, math.random(8,18), 0, math.random(30,60))
-    drip.Position = UDim2.new((i-1)/6, math.random(-4,4), 0, -8)
-    drip.BackgroundColor3 = Color3.fromRGB(120+math.random(40),0,0)
-    drip.BackgroundTransparency = 0.12
-    drip.ZIndex = 4
-    Instance.new("UICorner", drip).CornerRadius = UDim.new(1,8)
-    task.spawn(function()
-        while true do
-            local origY = drip.Position.Y.Offset
-            TweenService:Create(drip, TweenInfo.new(math.random(1,2)), {Position = UDim2.new(drip.Position.X.Scale, drip.Position.X.Offset, 0, origY+math.random(8,20))}):Play()
-            wait(math.random(1,2))
-            TweenService:Create(drip, TweenInfo.new(0.7), {Position = UDim2.new(drip.Position.X.Scale, drip.Position.X.Offset, 0, origY)}):Play()
-            wait(0.7)
+-- All your script buttons
+local buttonsPagesData = {{
+    {Text = "Instant Spawn", ScriptLink = "https://pastebin.com/raw/4mJt6ZNt"},
+    {Text = "No cooldown 75%", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/246d84003ec77b3348b785f4c4b40951/raw/2e03b6f231e8ddeba6c7e40afedd919907138ddf/gistfile1.txt"},
+    {Text = "No cooldown 100%", ScriptLink = "https://pastebin.com/raw/wXexWkvx"},
+    {Text = "Aura", ScriptLink = "https://pastebin.com/raw/qZPVbxFc"},
+    {Text = "No clip for damage hitbox", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/04661c54b473431b9ab554de484e1e1f/raw/2a08e9b05c7cd4c64001138728a6b3c316a805e7"},
+    {Text = "DISABLE TOOLS", ScriptLink = "https://pastebin.com/raw/3pqh6QWu"},
+    {Text = "spin claws", ScriptLink = "https://pastebin.com/raw/fe8Ut9JQ"},
+    {Text = "Anti lag", ScriptLink = "https://pastebin.com/raw/u5KgwBeD"},
+    {Text = "Damage repel", ScriptLink = "https://pastebin.com/raw/9iJiCHHS"}, -- Added placeholder link
+    {Text = "SPT auto grab", ScriptLink = "https://pastebin.com/raw/MHN7tVU8"},
+    {Text = "Loopbring", ScriptLink = "https://pastebin.com/raw/wzMiStPG"},
+    {Text = "Use tools", ScriptLink = "https://pastebin.com/raw/fnGNW8Lk"},
+    {Text = "Auto grab", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/eb3b21915928414653a2b8dd9a40980e/raw/782a51c0004924e47d86c0c008acd280e5af16c3"},
+    {Text = "Damage hitbox", ScriptLink = "https://pastebin.com/raw/BF4LJ4QB"},
+    {Text = "FPS", ScriptLink = "https://pastebin.com/raw/ZMM98Aaj"},
+    {Text = "Lag server", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/6f38723afc3d835dc1f8bc96b9f61bd8/raw/9d7b2525de18a7f1220d5c78fcfdf34b7da5e05f"},
+    {Text = "No cooldown 20%", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/435a09384699c8f3e910444d877f123c/raw/29721b83c34f0c51059a6839e978c1b0fc4a7570"},
+    {Text = "No cooldown 30%", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/602ad74771fa6ed8b0118b8b2303c0cb/raw/a90c5000987fe694ae8fd250df0e981032245b4a"},
+    {Text = "No cooldown 50%", ScriptLink = "https://gist.githubusercontent.com/Yuyyiyy/b2fc36b1230d4bb9b06db2a419f50a8a/raw/e442c967add6123afd88d717b773361f7ad62af2"},
+    {Text = "Auto base", ScriptLink = "https://pastefy.app/kS9BglBQ/raw"},
+    {Text = "lag button", ScriptLink = "https://pastebin.com/raw/uxAGn259"},
+    {Text = "THROW POWERS", ScriptLink = "https://pastebin.com/raw/uaHva1UX"}, -- Fixed syntax error and added placeholder
+}}
+
+-- Make buttons
+local function clearScroll()
+    for _, c in ipairs(scroll:GetChildren()) do
+        if c:IsA("TextButton") then
+            c:Destroy()
         end
-    end)
-end
-
-local coffin = Instance.new("ImageLabel", main)
-coffin.Image = "rbxassetid://16175531538"
-coffin.Size = UDim2.new(0, 80, 0, 80)
-coffin.Position = UDim2.new(0.5, -40, 0.2, 0)
-coffin.BackgroundTransparency = 1
-coffin.ZIndex = 3
-
-local function createFloatingDeath(offset)
-    local death = Instance.new("TextLabel")
-    death.Text = "DEATH"
-    death.Font = Enum.Font.Creepster
-    death.TextScaled = true
-    death.TextColor3 = Color3.fromRGB(255, 0, 0)
-    death.TextStrokeColor3 = Color3.fromRGB(255, 0, 0)
-    death.TextStrokeTransparency = 0.5
-    death.BackgroundTransparency = 1
-    death.Size = UDim2.new(0, 100, 0, 30)
-    death.Position = UDim2.new(0.5, offset, 0.65, math.random(-10, 10))
-    death.AnchorPoint = Vector2.new(0.5, 0.5)
-    death.ZIndex = 3
-    death.Parent = main
-
-    task.spawn(function()
-        while true do
-            death.Position = death.Position + UDim2.new(0, 0, 0, -1)
-            task.wait(0.05)
-            if death.Position.Y.Offset < -20 then
-                death.Position = UDim2.new(0.5, offset, 0.65, 10)
-            end
-        end
-    end)
-end
-
-createFloatingDeath(-80)
-createFloatingDeath(0)
-createFloatingDeath(80)
-
-for i = 1, 60 do
-    local drop = Instance.new("Frame")
-    drop.Size = UDim2.new(0, math.random(1, 3), 0, math.random(10, 20))
-    drop.Position = UDim2.new(math.random(), 0, -0.1, 0)
-    drop.BackgroundColor3 = Color3.fromRGB(120 + math.random(30), 0, 0)
-    drop.BackgroundTransparency = 0.5
-    drop.ZIndex = 0
-    drop.Parent = bg
-
-    task.spawn(function()
-        while drop.Position.Y.Offset < 200 do
-            drop.Position = drop.Position + UDim2.new(0, 0, 0, 2)
-            task.wait(0.03)
-        end
-        drop:Destroy()
-    end)
-end
-
-local floatingWords = {
-    "YOU CAN'T ESCAPE", "IT'S OVER", "BLOOD", "RUN", "👁️", "👹", "DIE", 
-    "THE END", "NO HOPE", "HELP", "☠️", "👻", "😱", "SILENCE", "BEHIND YOU"
-}
-for _, word in ipairs(floatingWords) do
-    for i = 1, 6 do
-        local floatText = Instance.new("TextLabel")
-        floatText.Text = word
-        floatText.Font = Enum.Font.Creepster
-        floatText.TextScaled = true
-        floatText.TextColor3 = Color3.fromRGB(139, 0, 0)
-        floatText.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-        floatText.TextStrokeTransparency = 0.5
-        floatText.BackgroundTransparency = 1
-        floatText.Size = UDim2.new(0, 120, 0, 40)
-        floatText.Position = UDim2.new(math.random(), 0, math.random(), 0)
-        floatText.AnchorPoint = Vector2.new(0.5, 0.5)
-        floatText.ZIndex = 1
-        floatText.Parent = bg
-
-        task.spawn(function()
-            local direction = math.random(0, 1) == 0 and -1 or 1
-            while true do
-                floatText.Position = floatText.Position + UDim2.new(0, 0, 0, direction)
-                task.wait(0.05)
-                if floatText.Position.Y.Offset > 200 or floatText.Position.Y.Offset < -200 then
-                    floatText.Position = UDim2.new(math.random(), 0, math.random(), 0)
-                end
-            end
-        end)
     end
 end
 
-local buttonsFrame = Instance.new("ScrollingFrame", main)
-buttonsFrame.Name = "ScriptButtonsFrame"
-buttonsFrame.Size = UDim2.new(1, -40, 0.28, 0)
-buttonsFrame.Position = UDim2.new(0, 20, 0.65, 0)
-buttonsFrame.BackgroundTransparency = 1
-buttonsFrame.ZIndex = 4
-buttonsFrame.CanvasSize = UDim2.new(0,0,0, #buttonsPagesData * 40 + 16)
-buttonsFrame.ScrollBarThickness = 8
-buttonsFrame.ScrollBarImageColor3 = Color3.fromRGB(255,0,0)
-buttonsFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
-buttonsFrame.ClipsDescendants = true
+local function createScriptButtons()
+    clearScroll()
+    for i, data in ipairs(buttonsPagesData[1]) do
+        if data.Text and data.Text ~= "" then
+            local btn = Instance.new("TextButton", scroll)
+            btn.Name = "ScriptBtn"..i
+            btn.Text = data.Text
+            btn.Font = Enum.Font.SourceSansSemibold
+            btn.TextSize = 20
+            btn.TextColor3 = Color3.fromRGB(255,215,0)
+            btn.BackgroundColor3 = Color3.fromRGB(15,15,30)
+            btn.BorderColor3 = Color3.fromRGB(255,215,0)
+            btn.Size = UDim2.new(0,140,0,50)
+            btn.AutoButtonColor = true
+            Instance.new("UICorner", btn).CornerRadius = UDim.new(0,8)
+            local st = Instance.new("UIStroke", btn)
+            st.Thickness = 1.5
+            st.Color = Color3.fromRGB(184,134,11)
+            st.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
 
-local UIListLayout = Instance.new("UIListLayout", buttonsFrame)
-UIListLayout.Padding = UDim.new(0,8)
-UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
-UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
-
-for i, data in ipairs(buttonsPagesData) do
-    local btn = Instance.new("TextButton")
-    btn.Name = "ScriptBtn_"..i
-    btn.Size = UDim2.new(1, 0, 0, 32)
-    btn.BackgroundColor3 = Color3.fromRGB(40, 0, 0)
-    btn.TextColor3 = Color3.fromRGB(255, 0, 0)
-    btn.TextStrokeColor3 = Color3.fromRGB(0, 0, 0)
-    btn.TextStrokeTransparency = 0.5
-    btn.Text = "▶ "..data.Text
-    btn.Font = Enum.Font.Creepster
-    btn.TextScaled = true
-    btn.ZIndex = 5
-    btn.Parent = buttonsFrame
-
-    Instance.new("UICorner", btn).CornerRadius = UDim.new(0, 12)
-    local stroke = Instance.new("UIStroke", btn)
-    stroke.Color = Color3.fromRGB(255, 0, 0)
-    stroke.Thickness = 1
-    stroke.Transparency = 0.2
-
-    btn.MouseButton1Click:Connect(function()
-        local success, err = pcall(function()
-            local scriptSource = game:HttpGet(data.ScriptLink)
-            loadstring(scriptSource)()
-        end)
-        if not success then
-            warn("Failed to load script: "..tostring(err))
+            btn.MouseButton1Click:Connect(function()
+                print("Executing:", data.Text)
+                if data.ScriptLink and data.ScriptLink ~= "" then
+                    local success, result = pcall(function()
+                        local scriptContent = game:HttpGet(data.ScriptLink)
+                        return loadstring(scriptContent)()
+                    end)
+                    if not success then
+                        warn("Error loading " .. data.Text .. ": " .. tostring(result))
+                    end
+                else
+                    warn("No script link provided for: " .. data.Text)
+                end
+            end)
         end
-    end)
-
-    task.spawn(function()
-        while true do
-            btn.BackgroundColor3 = Color3.fromRGB(40+math.random(0,30),0,0)
-            wait(0.2)
-            btn.BackgroundColor3 = Color3.fromRGB(40,0,0)
-            wait(0.1)
-        end
-    end)
+    end
 end
+
+createScriptButtons()
+
+-- Toggle Button
+local toggleGroup = Instance.new("Frame")
+toggleGroup.Name = "ToggleGroup"
+toggleGroup.Parent = screenGui
+toggleGroup.BackgroundTransparency = 1
+toggleGroup.Size = UDim2.new(0, 80, 0, 80)
+toggleGroup.AnchorPoint = Vector2.new(0.5, 0.5)
+toggleGroup.Position = UDim2.new(0.93, 0, 0.05, 0)
+
+local bg = Instance.new("Frame", toggleGroup)
+bg.Name = "BackgroundCircle"
+bg.Size = UDim2.new(1, 0, 1, 0)
+bg.BackgroundColor3 = Color3.fromRGB(10,10,25)
+bg.BorderSizePixel = 0
+bg.AnchorPoint = Vector2.new(0.5,0.5)
+bg.Position = UDim2.new(0.5,0,0.5,0)
+Instance.new("UICorner", bg).CornerRadius = UDim.new(1,0)
+local stroke = Instance.new("UIStroke", bg)
+stroke.Thickness = 2
+stroke.Color = Color3.fromRGB(255,215,0)
+
+local btn = Instance.new("TextButton", toggleGroup)
+btn.Name = "ToggleButton"
+btn.Text = "🤣"
+btn.Font = Enum.Font.SourceSansBold
+btn.TextSize = 28
+btn.TextColor3 = Color3.fromRGB(255,215,0)
+btn.BackgroundTransparency = 1
+btn.BorderSizePixel = 0
+btn.Size = UDim2.new(0,50,0,50)
+btn.AnchorPoint = Vector2.new(0.5,0.5)
+btn.Position = UDim2.new(0.5,0,0.5,0)
+Instance.new("UICorner", btn).CornerRadius = UDim.new(1,0)
+local btnStroke = Instance.new("UIStroke", btn)
+btnStroke.Thickness = 2
+btnStroke.Color = Color3.fromRGB(255,215,0)
+btnStroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+
+-- Open/Close Logic
+local isOpen = true
+btn.MouseButton1Click:Connect(function()
+    isOpen = not isOpen
+    mainFrame.Visible = isOpen
+end)
+
+-- Rotating HA letters
+local outerText, innerText = "HAHAHAHA", "HAHA"
+local outerLetters, innerLetters = {}, {}
+local outerRad, innerRad = 35, 20
+for i = 1, #outerText do
+    local tl = Instance.new("TextLabel", toggleGroup)
+    tl.Text = outerText:sub(i,i)
+    tl.Font = Enum.Font.SourceSansBold
+    tl.TextSize = 12
+    tl.TextColor3 = Color3.fromRGB(255,215,0)
+    tl.BackgroundTransparency = 1
+    tl.Size = UDim2.new(0,14,0,14)
+    tl.AnchorPoint = Vector2.new(0.5,0.5)
+    outerLetters[i] = tl
+end
+for i = 1, #innerText do
+    local tl = Instance.new("TextLabel", toggleGroup)
+    tl.Text = innerText:sub(i,i)
+    tl.Font = Enum.Font.SourceSansBold
+    tl.TextSize = 10
+    tl.TextColor3 = Color3.fromRGB(255,215,0)
+    tl.BackgroundTransparency = 1
+    tl.Size = UDim2.new(0,12,0,12)
+    tl.AnchorPoint = Vector2.new(0.5,0.5)
+    innerLetters[i] = tl
+end
+
+local rotOuter, rotInner = 0, 0
+local speedO, speedI = math.rad(60), -math.rad(90)
+RunService.RenderStepped:Connect(function(dt)
+    rotOuter = (rotOuter + speedO*dt) % (2*math.pi)
+    rotInner = (rotInner + speedI*dt) % (2*math.pi)
+    local cx, cy = toggleGroup.AbsoluteSize.X/2, toggleGroup.AbsoluteSize.Y/2
+    for i, tl in ipairs(outerLetters) do
+        local ang = (2*math.pi/#outerLetters)*(i-1) + rotOuter
+        tl.Position = UDim2.new(0, cx + outerRad*math.cos(ang), 0, cy + outerRad*math.sin(ang))
+    end
+    for i, tl in ipairs(innerLetters) do
+        local ang = (2*math.pi/#innerLetters)*(i-1) + rotInner
+        tl.Position = UDim2.new(0, cx + innerRad*math.cos(ang), 0, cy + innerRad*math.sin(ang))
+    end
+end)
